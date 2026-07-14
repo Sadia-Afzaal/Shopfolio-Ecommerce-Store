@@ -1,0 +1,150 @@
+.cart {
+  padding: 32px 24px 64px;
+}
+
+.cart h1 {
+  margin-bottom: 24px;
+  font-size: 1.7rem;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.cart-row-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cart-row-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.cart-row-price {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.cart-row-total {
+  font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+}
+
+.cart-row-remove {
+  border: none;
+  background: none;
+  color: var(--color-danger);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.cart-row-remove:hover {
+  text-decoration: underline;
+}
+
+.cart-summary {
+  position: sticky;
+  top: 92px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-summary h3 {
+  margin-bottom: 6px;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+}
+
+.cart-summary-total {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-line);
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 90px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-empty-illustration {
+  color: var(--color-line);
+  margin-bottom: 12px;
+}
+
+.cart-empty h2 {
+  margin-bottom: 4px;
+}
+
+.cart-empty p {
+  color: var(--color-muted);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 800px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-row {
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+      "img info"
+      "qty total"
+      "remove remove";
+    row-gap: 10px;
+  }
+
+  .cart-row-img {
+    grid-area: img;
+  }
+
+  .cart-row-info {
+    grid-area: info;
+  }
+
+  .cart-row-remove {
+    grid-area: remove;
+    justify-self: end;
+  }
+}

@@ -1,0 +1,35 @@
+.qty-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.qty-selector button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease;
+}
+
+.qty-selector button:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+}
+
+.qty-selector button:disabled {
+  color: var(--color-line);
+  cursor: not-allowed;
+}
+
+.qty-value {
+  width: 40px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
